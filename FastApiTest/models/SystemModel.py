@@ -15,7 +15,3 @@ class Users(Base):
     Password = Column(String(255), nullable=False)
     CreatedDT = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
-    # method to get user by email
-    @classmethod
-    def get_by_email(cls, db: Session, email: str):
-        return db.query(cls).filter(cls.Email == email).first()

@@ -28,6 +28,3 @@ class Users(db.Model, UserMixin):
         )
         db.session.add(transaction)
         return db.session.commit()
-    @classmethod
-    def get(cls,email):
-        return cls.query.filter(cls.Email==email).first()
